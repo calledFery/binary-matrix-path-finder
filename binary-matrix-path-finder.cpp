@@ -1,8 +1,8 @@
 #include <iostream>
-#include <cstdlib> //or <stdlib.h> | system("cls") | rand()
+#include <cstdlib> 
 #include <ctime>
-#include <conio.h> //getch() and clrscr()
-#include <windows.h> //sleep()
+#include <conio.h> 
+#include <windows.h> 
 #include <string.h>
 using namespace std;
 
@@ -11,7 +11,7 @@ int dx[3] = {1, 0, 0};
 int dy[3] = {0, -1, 1};
 int rows, columns;
 
-bool masir(int x, int y);
+bool path(int x, int y);
 
 int matrix[100][100];
 
@@ -72,15 +72,14 @@ int main() {
         for (int i = 0; i < 2; i++)
         {
             cout << "Generating random matrix";
-            Sleep(80);
+            Sleep(60);
             cout << ".";
-            Sleep(80);
+            Sleep(60);
             cout << ".";
-            Sleep(80);
+            Sleep(60);
             cout << ".";
-            Sleep(200);
+            Sleep(150);
             system("cls");
-            
         }
         
 
@@ -92,8 +91,9 @@ int main() {
                 matrix[i][j] = rand() % 2;
                 cout << matrix[i][j];
             }
-        
+
         cout << "\n" ;
+
         }
 
 
@@ -114,7 +114,7 @@ int main() {
     {
         if (matrix[0][j] == 0)
         {
-            if (masir(0, j) == true)
+            if (path(0, j) == true)
             {
                 found = true;
                 break;
@@ -160,12 +160,11 @@ int main() {
     }
     
     getch();
-
     return 0 ;
 }
 
 
-bool masir (int x, int y) 
+bool path (int x, int y) 
 {
     if(x == rows - 1)
     {
@@ -180,14 +179,16 @@ bool masir (int x, int y)
     {
         int nx = x + dx[m];
         int ny = y + dy[m];
+
         if (nx >= 0 && nx < rows && ny >= 0 && ny < columns && matrix[nx][ny] == 0 && visited[nx][ny] == false)
         {
-            if (masir(nx, ny) == true)
+            if (path(nx, ny) == true)
             { 
                 return true;
             }
         }
     }
+
     matrix[x][y] = 0;
     return false;
 }
